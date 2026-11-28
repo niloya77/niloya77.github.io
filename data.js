@@ -10,8 +10,8 @@ window.SITE = {
 
   // Hero'daki yeşil noktalı durum satırı. Boş bırakırsan ("") gizlenir.
   status: {
-    en: "Open to working student roles & internships",
-    de: "Offen für Werkstudentenstellen & Praktika",
+    en: "Open to full-time roles, working student positions & internships",
+    de: "Offen für Vollzeitstellen, Werkstudentenstellen & Praktika",
   },
   // Hakkımda bölümünde görünür.
   languages: [
@@ -26,17 +26,17 @@ window.SITE = {
     de: ["Master Informatik @ TU Darmstadt"],
   },
   tagline: {
-    en: "I build high-performance systems and clean interfaces.",
-    de: "Ich entwickle performante Systeme und klare Oberflächen.",
+    en: "I work on making AI systems reliable and secure.",
+    de: "Ich arbeite daran, KI-Systeme zuverlässig und sicher zu machen.",
   },
   about: {
-    en: "Hi! I'm a Computer Science master's student at TU Darmstadt. I'm interested in hardware and AI. I love understanding how computers work down to the circuit level, and I'm just as excited about building intelligent systems that learn from data.",
-    de: "Hi! Ich studiere Informatik im Master an der TU Darmstadt und interessiere mich für Hardware und KI. Ich liebe es zu verstehen, wie Computer bis auf die Schaltungsebene funktionieren – und genauso begeistert es mich, intelligente Systeme zu bauen, die aus Daten lernen.",
+    en: "Hi! I'm a Computer Science master's student at TU Darmstadt, focusing on AI and AI security. I've worked on defending LLMs against prompt injection, studied trust in AI-generated code, and I'm currently building an LLM agent with safeguards. I also enjoy hardware and understanding how computers work down to the circuit level.",
+    de: "Hi! Ich studiere Informatik im Master an der TU Darmstadt mit Fokus auf KI und KI-Sicherheit. Ich habe daran gearbeitet, LLMs gegen Prompt Injection zu schützen, Vertrauen in KI-generierten Code untersucht und entwickle derzeit einen LLM-Agenten mit Schutzmechanismen. Außerdem mag ich Hardware und will verstehen, wie Computer bis auf die Schaltungsebene funktionieren.",
   },
   stats: [
-    { value: 7, suffix: "", label: { en: "Projects", de: "Projekte" } },
+    { value: 6, suffix: "", label: { en: "Projects", de: "Projekte" } },
     { value: 3, suffix: "", label: { en: "Years coding", de: "Jahre Coding" } },
-    { value: 12, suffix: "+", label: { en: "Technologies", de: "Technologien" } },
+    { value: 20, suffix: "+", label: { en: "Technologies", de: "Technologien" } },
   ],
 
   // Boş bırakırsan ([]) bu bölüm sitede gizlenir.
@@ -173,7 +173,7 @@ window.SITE = {
     },
   ],
 
-  // category: filtrelerde kullanılır → "ai", "web", "systems"
+  // category: filtrelerde kullanılır → "ai", "web", "data"
   // role: projede senin yaptığın kısım (boşsa detay ekranında gösterilmez)
   projects: [
     {
@@ -267,26 +267,13 @@ window.SITE = {
       tags: ["React", "TypeScript", "Express", "Prisma", "PostgreSQL"],
       color: "#8f6cf5",
     },
-    {
-      title: "MAVL Compiler",
-      category: ["systems"],
-      desc: {
-        en: "Compiler for the Matrix And Vector Language, built for the compiler construction course.",
-        de: "Compiler für die Matrix And Vector Language, entwickelt im Kurs Compilerbau.",
-      },
-      details: {
-        en: "Course project for Introduction to Compiler Construction at TU Darmstadt. Implemented parts of a compiler for MAVL, a small language for matrix and vector computations.\n\nThe scanner and the recursive-descent parser turn source code into an abstract syntax tree, with clear error messages for invalid programs.",
-        de: "Kursprojekt für Einführung in den Compilerbau an der TU Darmstadt. Umsetzung von Teilen eines Compilers für MAVL, eine kleine Sprache für Matrix- und Vektorberechnungen.\n\nScanner und rekursiv absteigender Parser wandeln Quellcode in einen abstrakten Syntaxbaum um, mit klaren Fehlermeldungen für ungültige Programme.",
-      },
-      role: "",
-      tags: ["Java", "Compilers"],
-      color: "#c6a8ff",
-    },
   ],
 
   skills: [
-    "Python", "Java", "TypeScript / JavaScript", "HTML / CSS", "SQL", "PyTorch",
-    "COLMAP", "OpenMVS", "Open3D", "MeshLab", "dbt", "Dagster",
+    "Python", "Java", "TypeScript / JavaScript", "HTML / CSS", "SQL",
+    "PyTorch", "LLMs", "LoRA", "MCP", "Jupyter",
+    "React", "Express", "Prisma", "PostgreSQL", "Supabase", "VS Code API",
+    "dbt", "Dagster", "COLMAP", "OpenMVS", "Open3D", "MeshLab",
     "Microsoft Office", "Canva", "Adobe", "iMovie", "Final Cut Pro", "Social Media",
   ],
 

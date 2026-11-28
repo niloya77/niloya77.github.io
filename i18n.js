@@ -42,7 +42,7 @@ window.I18N = {
     intro_skip: "skip →",
     intro_boot: [
       ["booting portfolio v1.0 ...", true],
-      ["loading modules: hardware, ai, web ...", true],
+      ["loading modules: ai, security, hardware ...", true],
       ["fetching projects [{n}] ...", true],
       ["hello, I'm {name}.", false],
     ],
@@ -114,7 +114,7 @@ window.I18N = {
     intro_skip: "überspringen →",
     intro_boot: [
       ["portfolio v1.0 wird gestartet ...", true],
-      ["module werden geladen: hardware, ki, web ...", true],
+      ["module werden geladen: ki, sicherheit, hardware ...", true],
       ["projekte werden abgerufen [{n}] ...", true],
       ["hallo, ich bin {name}.", false],
     ],
