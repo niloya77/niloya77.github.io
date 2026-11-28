@@ -5,7 +5,7 @@ window.SITE = {
   initials: "NSU",
   github: "niloya77",
   email: "nilslauluan@gmail.com",
-  cv: "#", // örn: "cv.pdf"
+  cv: "#", // örn: "cv.pdf" ("#" ise buton gizlenir)
   location: "Frankfurt am Main, Germany",
 
   // Hero'daki yeşil noktalı durum satırı. Boş bırakırsan ("") gizlenir.
@@ -22,25 +22,34 @@ window.SITE = {
   ],
 
   roles: {
-    en: ["Computer Engineering Student at TU Darmstadt"],
-    de: ["Computer Engineering @ TU Darmstadt"],
+    en: ["Computer Science Master's Student at TU Darmstadt"],
+    de: ["Master Informatik @ TU Darmstadt"],
   },
   tagline: {
     en: "I build high-performance systems and clean interfaces.",
     de: "Ich entwickle performante Systeme und klare Oberflächen.",
   },
   about: {
-    en: "Hi! I'm a Computer Engineering student at TU Darmstadt. I'm interested in hardware and AI. I love understanding how computers work down to the circuit level, and I'm just as excited about building intelligent systems that learn from data.",
-    de: "Hi! Ich studiere Computer Engineering an der TU Darmstadt und interessiere mich für Hardware und KI. Ich liebe es zu verstehen, wie Computer bis auf die Schaltungsebene funktionieren – und genauso begeistert es mich, intelligente Systeme zu bauen, die aus Daten lernen.",
+    en: "Hi! I'm a Computer Science master's student at TU Darmstadt. I'm interested in hardware and AI. I love understanding how computers work down to the circuit level, and I'm just as excited about building intelligent systems that learn from data.",
+    de: "Hi! Ich studiere Informatik im Master an der TU Darmstadt und interessiere mich für Hardware und KI. Ich liebe es zu verstehen, wie Computer bis auf die Schaltungsebene funktionieren – und genauso begeistert es mich, intelligente Systeme zu bauen, die aus Daten lernen.",
   },
   stats: [
-    { value: 5, suffix: "+", label: { en: "Projects", de: "Projekte" } },
+    { value: 7, suffix: "", label: { en: "Projects", de: "Projekte" } },
     { value: 3, suffix: "", label: { en: "Years coding", de: "Jahre Coding" } },
-    { value: 8, suffix: "", label: { en: "Technologies", de: "Technologien" } },
+    { value: 12, suffix: "+", label: { en: "Technologies", de: "Technologien" } },
   ],
 
   // Boş bırakırsan ([]) bu bölüm sitede gizlenir.
   experience: [
+    {
+      period: { en: "10/2026 — Present", de: "10/2026 — heute" },
+      title: { en: "Tutor, Software Engineering and Operating Systems", de: "Tutorin, Software Engineering und Betriebssysteme" },
+      place: "TU Darmstadt",
+      detail: {
+        en: "Creating and grading exercise sheets, leading exercise sessions. Software engineering: requirements analysis, software architecture, UML modelling and testing. Operating systems: processes and threads, scheduling, synchronization and memory management.",
+        de: "Erstellung und Bewertung von Übungsblättern, Leitung und Betreuung von Übungsstunden. Software Engineering: Anforderungsanalyse, Softwarearchitektur, UML-Modellierung und Testen. Betriebssysteme: Prozesse und Threads, Scheduling, Synchronisation und Speicherverwaltung.",
+      },
+    },
     {
       period: "10/2025 — 03/2026",
       title: { en: "Lab Course: Prompt Injection Mitigation in LLMs", de: "Praktikum: Mitigation von Prompt Injection in LLMs" },
@@ -105,34 +114,62 @@ window.SITE = {
 
   education: [
     {
-      period: { en: "2022 — Present", de: "2022 — heute" },
-      title: "B.Sc. Computer Engineering",
-      place: "TU Darmstadt",
+      period: { en: "10/2026 — Present", de: "10/2026 — heute" },
+      title: { en: "M.Sc. Computer Science", de: "Master Informatik" },
+      place: "TU Darmstadt · Darmstadt, Germany",
+      detail: "",
+    },
+    {
+      period: "09/2022 — 11/2026",
+      title: { en: "B.Sc. Computer Science", de: "Bachelor Informatik" },
+      place: "TU Darmstadt · Darmstadt, Germany",
       detail: {
-        en: "Relevant courses: Data Structures, Operating Systems, Parallel Programming, Compiler Construction.",
-        de: "Relevante Kurse: Datenstrukturen, Betriebssysteme, Parallele Programmierung, Compilerbau.",
+        en: "Final grade: 2.36\nBachelor thesis: “Encouraging Reflection Before Accepting AI-Generated Code” (reflective prompts in AI-assisted development and a VS Code extension to track AI-generated code insertions).",
+        de: "Abschlussnote: 2,36\nBachelorarbeit: „Encouraging Reflection Before Accepting AI-Generated Code“ (Reflexionsimpulse in der KI-gestützten Entwicklung und eine VS-Code-Erweiterung zur Erfassung eingefügten KI-Codes).",
       },
     },
     {
       period: "01/2022 — 03/2022",
       title: { en: "German Language Course", de: "Sprachkurs Deutsch" },
-      place: "TU Clausthal",
+      place: "TU Clausthal · Clausthal-Zellerfeld, Germany",
       detail: "",
     },
     {
-      period: "2019 — 2021",
-      title: "B.Sc. Software Engineering",
-      place: "Bahçeşehir University · Istanbul",
+      period: "09/2019 — 06/2021",
+      title: { en: "University Studies", de: "Universität" },
+      place: "Bahçeşehir University · Beşiktaş, Türkiye",
       detail: "",
     },
     {
-      period: "2015 — 2019",
-      title: { en: "High School", de: "Schule" },
-      place: "Beşiktaş Uğur Private High School",
+      period: "09/2015 — 06/2019",
+      title: { en: "High School", de: "Gymnasium" },
+      place: "Private Uğur High School · Beşiktaş, Türkiye",
       detail: {
-        en: "Math-Science track, graduated with 95/100 GPA.",
-        de: "Mathematisch-naturwissenschaftlicher Zweig, Abschluss mit 95/100 Punkten.",
+        en: "Final grade: 95/100 (German scale: 1.3)",
+        de: "Abschlussnote: 95/100 (deutsche Note: 1,3)",
       },
+    },
+  ],
+
+  // Boş bırakırsan ([]) bu bölüm sitede gizlenir.
+  seminars: [
+    {
+      period: { en: "Seminar paper", de: "Seminararbeit" },
+      title: "Trust as a Dynamic Factor in Accepting AI-Generated Code",
+      place: "TU Darmstadt",
+      detail: "",
+    },
+    {
+      period: { en: "Seminar paper", de: "Seminararbeit" },
+      title: "LGBTQI+ Identity and Communication Challenges in Software Development Workplaces",
+      place: "TU Darmstadt",
+      detail: "",
+    },
+    {
+      period: "Workshop",
+      title: { en: "Soldering Course", de: "Lötkurs" },
+      place: "TU Darmstadt",
+      detail: "",
     },
   ],
 
@@ -140,19 +177,34 @@ window.SITE = {
   // role: projede senin yaptığın kısım (boşsa detay ekranında gösterilmez)
   projects: [
     {
-      title: "German Electricity Market Pipeline",
-      category: ["data"],
+      title: "LLM Email Agent",
+      wip: true, // "yapım aşamasında" etiketi
+      category: ["ai"],
       desc: {
-        en: "Data pipeline exploring when electricity in Germany is cheapest and greenest, and how wind and solar affect the price.",
-        de: "Datenpipeline, die untersucht, wann Strom in Deutschland am günstigsten und grünsten ist und wie Wind und Solar den Preis beeinflussen.",
+        en: "Independent project: an LLM agent that handles email tasks with external tools, with safeguards against prompt injection.",
+        de: "Eigenes Projekt: ein LLM-Agent, der E-Mail-Aufgaben mit externen Tools erledigt, mit Schutzmaßnahmen gegen Prompt Injection.",
       },
       details: {
-        en: "Ingests electricity market data from SMARD and weather data from Open-Meteo with Python and stores it as Parquet.\n\nThe data is transformed with dbt on DuckDB in bronze, silver and gold layers and orchestrated with Dagster. A dashboard is in progress.",
-        de: "Lädt Strommarktdaten von SMARD und Wetterdaten von Open-Meteo mit Python und speichert sie als Parquet.\n\nDie Daten werden mit dbt auf DuckDB in Bronze-, Silver- und Gold-Schichten transformiert und mit Dagster orchestriert. Ein Dashboard ist in Arbeit.",
+        en: "I am currently developing an independent AI agent project exploring how large language models can interpret user requests, determine the necessary steps and use external tools to perform practical tasks.\n\nA particular focus is on making the agent robust against prompt injection, for example by requiring user confirmation before risky actions.\n\nThis work has strengthened my interest in autonomous AI systems and the challenges of making them reliable and secure.",
+        de: "Derzeit entwickle ich in einem eigenen Projekt einen KI-Agenten und untersuche, wie große Sprachmodelle Anfragen interpretieren, die nötigen Schritte bestimmen und externe Tools nutzen können, um praktische Aufgaben zu erledigen.\n\nEin besonderer Schwerpunkt liegt darauf, den Agenten robust gegen Prompt Injection zu machen, zum Beispiel durch eine Bestätigung durch die Nutzer:innen vor riskanten Aktionen.\n\nDiese Arbeit hat mein Interesse an autonomen KI-Systemen und an der Herausforderung, sie zuverlässig und sicher zu machen, weiter gestärkt.",
       },
       role: "",
-      tags: ["Python", "dbt", "DuckDB", "Dagster", "Parquet"],
-      links: [{ label: "Code", url: "https://github.com/niloya77/dataengineer" }],
+      tags: ["Python", "MCP", "LLMs", "Prompt Injection"],
+      color: "#9d7bff",
+    },
+    {
+      title: "Deutsche Bahn Delay Pipeline",
+      category: ["data"],
+      desc: {
+        en: "Data pipeline exploring Deutsche Bahn train delays: when and where trains run late.",
+        de: "Datenpipeline zu Verspätungen bei der Deutschen Bahn: wann und wo Züge unpünktlich sind.",
+      },
+      details: {
+        en: "Analysis of Deutsche Bahn train delays, built on data pipelines with dbt and Dagster, using SQL and databases.",
+        de: "Analyse von Zugverspätungen der Deutschen Bahn auf Basis von Datenpipelines mit dbt und Dagster, mit SQL und Datenbanken.",
+      },
+      role: "",
+      tags: ["dbt", "Dagster", "SQL"],
       color: "#6a4cf0",
     },
     {
@@ -163,12 +215,11 @@ window.SITE = {
         de: "Eine VS-Code-Erweiterung für eine Forschungsstudie, die eingefügten KI-Code erkennt und verfolgt, wie Entwickler:innen KI-generierten Code übernehmen.",
       },
       details: {
-        en: "Built for a research study on how developers interact with AI coding assistants. The extension runs in the background, detects when larger blocks of code are inserted at once, and tracks whether those blocks are kept, edited or deleted over time.\n\nThe collected events are synced to a Supabase database and analyzed with Python scripts.",
-        de: "Entwickelt für eine Forschungsstudie darüber, wie Entwickler:innen mit KI-Coding-Assistenten arbeiten. Die Erweiterung läuft im Hintergrund, erkennt, wenn größere Codeblöcke auf einmal eingefügt werden, und verfolgt, ob diese Blöcke behalten, bearbeitet oder gelöscht werden.\n\nDie gesammelten Events werden in einer Supabase-Datenbank gespeichert und mit Python-Skripten ausgewertet.",
+        en: "Part of my bachelor thesis, “Encouraging Reflection Before Accepting AI-Generated Code”. Built for a research study on how developers interact with AI coding assistants. The extension runs in the background, detects when larger blocks of code are inserted at once, and tracks whether those blocks are kept, edited or deleted over time.\n\nThe collected events are synced to a Supabase database and analyzed with Python scripts.",
+        de: "Teil meiner Bachelorarbeit „Encouraging Reflection Before Accepting AI-Generated Code“. Entwickelt für eine Forschungsstudie darüber, wie Entwickler:innen mit KI-Coding-Assistenten arbeiten. Die Erweiterung läuft im Hintergrund, erkennt, wenn größere Codeblöcke auf einmal eingefügt werden, und verfolgt, ob diese Blöcke behalten, bearbeitet oder gelöscht werden.\n\nDie gesammelten Events werden in einer Supabase-Datenbank gespeichert und mit Python-Skripten ausgewertet.",
       },
       role: "",
       tags: ["TypeScript", "VS Code API", "Supabase", "Python"],
-      links: [{ label: "Code", url: "https://github.com/niloya77/ai-code-research-tracker" }],
       color: "#7c5cff",
     },
     {
@@ -184,7 +235,6 @@ window.SITE = {
       },
       role: "",
       tags: ["Python", "LLMs", "LoRA", "Jupyter"],
-      links: [{ label: "Code", url: "https://github.com/ki-system-sicherheit/prompt-mitigation-llm" }],
       color: "#a17bff",
     },
     {
@@ -200,7 +250,6 @@ window.SITE = {
       },
       role: "",
       tags: ["Python", "COLMAP", "OpenMVS", "Open3D"],
-      links: [{ label: "Code", url: "https://github.com/Tbt-code/Phone-to-3D-Project" }],
       color: "#b39dff",
     },
     {
@@ -216,10 +265,6 @@ window.SITE = {
       },
       role: "",
       tags: ["React", "TypeScript", "Express", "Prisma", "PostgreSQL"],
-      links: [
-        { label: "Frontend", url: "https://github.com/smp-team-2025/smp-frontend" },
-        { label: "Backend", url: "https://github.com/smp-team-2025/smp-backend" },
-      ],
       color: "#8f6cf5",
     },
     {
@@ -235,18 +280,17 @@ window.SITE = {
       },
       role: "",
       tags: ["Java", "Compilers"],
-      links: [{ label: "Code", url: "https://github.com/Stevenyami/eicb-p1" }],
       color: "#c6a8ff",
     },
   ],
 
   skills: [
-    "C++", "Python", "Java", "JavaScript", "TypeScript", "React", "Node.js",
-    "Git", "Linux", "OpenMP", "CMake", "SQL", "Docker",
+    "Python", "Java", "TypeScript / JavaScript", "HTML / CSS", "SQL", "PyTorch",
+    "COLMAP", "OpenMVS", "Open3D", "MeshLab", "dbt", "Dagster",
+    "Microsoft Office", "Canva", "Adobe", "iMovie", "Final Cut Pro", "Social Media",
   ],
 
   socials: [
-    { label: "GitHub", url: "https://github.com/niloya77" },
-    { label: "LinkedIn", url: "#" },
+    // { label: "LinkedIn", url: "https://www.linkedin.com/in/..." },
   ],
 };

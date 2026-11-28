@@ -27,6 +27,7 @@ document.title = `${S.name} — Portfolio`;
 $$("[data-name]").forEach((el) => (el.textContent = S.name));
 $("[data-initials]").textContent = S.initials;
 $("[data-cv]").href = S.cv;
+$("[data-cv]").hidden = S.cv === "#"; // dosya yoksa butonu gösterme
 $("[data-email]").textContent = S.email;
 $("[data-year]").textContent = new Date().getFullYear();
 $(".hero-name").innerHTML = [...S.name]
@@ -101,6 +102,8 @@ function render() {
   $('.nav-links a[href="#experience"]').hidden = !hasXp;
   $('[data-list="experience"]').innerHTML = (S.experience || []).map(timelineItem).join("");
   $('[data-list="education"]').innerHTML = S.education.map(timelineItem).join("");
+  $("#seminars").hidden = !(S.seminars || []).length;
+  $('[data-list="seminars"]').innerHTML = (S.seminars || []).map(timelineItem).join("");
 
   $(".filters").innerHTML = categories
     .map((c) => {
@@ -114,6 +117,7 @@ function render() {
       (p, i) => `
       <article class="card" style="--c:${p.color}" data-i="${i}" data-cats="${(p.category || []).join(" ")}">
         <span class="num">${pad(i + 1)} / ${pad(S.projects.length)}</span>
+        ${p.wip ? `<span class="wip"><span class="pulse"></span>${ui("wip")}</span>` : ""}
         <h3>${esc(p.title)}</h3>
         <p>${esc(t(p.desc))}</p>
         <div class="tags">${p.tags.map((tag) => `<span>${esc(tag)}</span>`).join("")}</div>
@@ -138,7 +142,6 @@ function render() {
 
   applyFilter(filter, false);
   bindCardTilt();
-  renderGitHub();
   updateLab();
   if (openIndex >= 0) fillPanel(openIndex);
   observeReveals();
@@ -348,6 +351,7 @@ function fillPanel(i) {
     <div class="panel-hero">
       <span class="num">${pad(i + 1)} / ${pad(S.projects.length)}</span>
       <h2 id="panel-title">${esc(p.title)}</h2>
+      ${p.wip ? `<span class="wip"><span class="pulse"></span>${ui("wip")}</span>` : ""}
     </div>
     <div class="panel-content">
       ${paragraphs}
@@ -469,10 +473,6 @@ const commands = {
       `email    <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`,
       ...S.socials.map((s) => `${esc(s.label.toLowerCase()).padEnd(8)} <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>`),
     ].join("\n"),
-  github: () => {
-    window.open(`https://github.com/${S.github}`, "_blank", "noopener");
-    return ui("term_opening");
-  },
   ls: () => visibleSections().map((s) => `<b>${s}/</b>`).join("  "),
   goto: (s = "") => {
     s = s.replace(/^#|\/$/g, "");
@@ -545,106 +545,6 @@ addEventListener("keydown", (e) => {
 let introRunning = false;
 function updateLock() {
   document.body.classList.toggle("locked", termOpen || openIndex >= 0 || introRunning);
-}
-
-/* ---------- github ---------- */
-const LANG_COLORS = {
-  TypeScript: "#3178c6", JavaScript: "#f1e05a", Python: "#3572a5", Java: "#b07219",
-  "Jupyter Notebook": "#da5b0b", "C++": "#f34b7d", C: "#555555", CSS: "#663399",
-  HTML: "#e34c26", TeX: "#3d6117", Shell: "#89e051", Dockerfile: "#384d54", PLpgSQL: "#336790",
-  Batchfile: "#c1f12e", Other: "#9a9aa8",
-};
-const GH_KEY = "gh-cache-v1", GH_TTL = 60 * 60 * 1000;
-let gh = null, ghState = "loading";
-
-const repoOf = (url) => (url.match(/github\.com\/([^/]+\/[^/#?]+)/) || [])[1];
-const projectRepos = [...new Set(S.projects.flatMap((p) => (p.links || []).map((l) => repoOf(l.url)).filter(Boolean)))];
-
-async function loadGitHub() {
-  try {
-    const c = JSON.parse(store.get(GH_KEY));
-    if (c && Date.now() - c.at < GH_TTL) {
-      gh = c.data; ghState = "ok";
-      return renderGitHub();
-    }
-  } catch {}
-  const api = (p) => fetch(`https://api.github.com/${p}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
-  try {
-    const [user, ...rest] = await Promise.all([
-      api(`users/${S.github}`),
-      ...projectRepos.map((r) => api(`repos/${r}`).catch(() => null)),
-      ...projectRepos.map((r) => api(`repos/${r}/languages`).catch(() => ({}))),
-    ]);
-    const repos = rest.slice(0, projectRepos.length).filter(Boolean);
-    const langs = rest.slice(projectRepos.length);
-
-    // her repo eşit ağırlıkta: büyük bir notebook tüm grafiği kaplamasın
-    const totals = {};
-    langs.forEach((l) => {
-      const sum = Object.values(l).reduce((a, b) => a + b, 0);
-      if (sum) for (const [k, v] of Object.entries(l)) totals[k] = (totals[k] || 0) + v / sum;
-    });
-    const all = Object.values(totals).reduce((a, b) => a + b, 0) || 1;
-    const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, v / all]);
-    const top = sorted.slice(0, 6);
-    const other = sorted.slice(6).reduce((a, [, v]) => a + v, 0);
-    if (other > 0.001) top.push(["Other", other]);
-
-    gh = {
-      since: user.created_at,
-      url: user.html_url,
-      langCount: sorted.length,
-      langs: top,
-      recent: repos
-        .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-        .slice(0, 5)
-        .map((r) => ({ name: r.name, owner: r.owner.login, url: r.html_url, at: r.pushed_at })),
-    };
-    ghState = "ok";
-    store.set(GH_KEY, JSON.stringify({ at: Date.now(), data: gh }));
-  } catch {
-    ghState = "error";
-  }
-  renderGitHub();
-}
-
-function timeAgo(iso) {
-  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
-  const s = (new Date(iso) - Date.now()) / 1000;
-  const units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
-  for (const [u, sec] of units) if (Math.abs(s) >= sec) return rtf.format(Math.round(s / sec), u);
-  return rtf.format(0, "minute");
-}
-
-function renderGitHub() {
-  const box = $(".gh");
-  if (ghState !== "ok") {
-    box.innerHTML = `<p class="gh-note">${ui(ghState === "error" ? "gh_error" : "gh_loading")}</p>
-      <a class="btn ghost gh-profile" href="https://github.com/${esc(S.github)}" target="_blank" rel="noopener">${ui("gh_profile")}</a>`;
-    return;
-  }
-  const color = (n) => LANG_COLORS[n] || LANG_COLORS.Other;
-  box.innerHTML = `
-    <div class="stat reveal"><b data-count="${projectRepos.length}" data-suffix="">0</b><span>${ui("gh_contrib")}</span></div>
-    <div class="stat reveal"><b data-count="${gh.langCount}" data-suffix="">0</b><span>${ui("gh_langs_count")}</span></div>
-    <div class="stat reveal"><b>${new Date(gh.since).getFullYear()}</b><span>${ui("gh_since")}</span></div>
-    <div class="gh-box reveal">
-      <h3>${ui("gh_langs")}</h3>
-      <div class="langbar reveal">${gh.langs
-        .map(([n, v]) => `<span style="--w:${(v * 100).toFixed(1)}%;background:${color(n)}" title="${esc(n)}"></span>`)
-        .join("")}</div>
-      <div class="legend">${gh.langs
-        .map(([n, v]) => `<span><i style="background:${color(n)}"></i>${esc(n)}<em>${(v * 100).toFixed(1)}%</em></span>`)
-        .join("")}</div>
-    </div>
-    <div class="gh-box reveal">
-      <h3>${ui("gh_recent")}</h3>
-      <ul class="recent">${gh.recent
-        .map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener"><span class="owner">${esc(r.owner)}/</span>${esc(r.name)}</a><time datetime="${esc(r.at)}">${timeAgo(r.at)}</time></li>`)
-        .join("")}</ul>
-    </div>
-    <a class="btn ghost gh-profile reveal" href="${esc(gh.url)}" target="_blank" rel="noopener">${ui("gh_profile")}</a>`;
-  observeReveals();
 }
 
 /* ---------- nöral ağ / devre arka planı ---------- */
@@ -983,7 +883,6 @@ function runIntro(done) {
 }
 
 render();
-loadGitHub();
 runIntro(() => {
   revealReady = true;
   observeReveals();

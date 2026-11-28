@@ -424,6 +424,15 @@ button.bit:hover { border-color: var(--accent); }
 .card:hover { border-color: var(--c); }
 .card:hover::before { opacity: calc(var(--card-wash) * 1.8); }
 .card .num { font-family: "JetBrains Mono", monospace; color: var(--c); }
+.wip {
+  display: inline-flex; align-items: center; gap: 8px; width: max-content; position: relative;
+  padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2);
+  font-family: "JetBrains Mono", monospace; font-size: .75rem;
+}
+.wip .pulse { width: 8px; height: 8px; border-radius: 50%; background: #febc2e; animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.card .wip { position: absolute; top: 30px; right: 32px; }
+.panel-hero .wip { margin-top: 14px; }
 .card h3 { font-size: 1.8rem; margin: 60px 0 12px; position: relative; line-height: 1.2; }
 .card p { color: var(--fg-2); flex: 1; position: relative; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; position: relative; }
@@ -497,34 +506,6 @@ button.bit:hover { border-color: var(--accent); }
   .panel-content { padding: 0 22px 40px; }
 }
 
-/* ---------- github ---------- */
-.gh { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.gh .stat { min-height: 110px; }
-.gh-box {
-  grid-column: span 3; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--bg-2);
-}
-.gh-box h3 { font-size: 1rem; font-weight: 500; color: var(--muted); margin-bottom: 18px; }
-.langbar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--line); gap: 2px; }
-.langbar span { width: 0; transition: width 1.2s var(--ease); }
-.langbar.in span { width: var(--w); }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font-size: .9rem; }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
-.legend em { font-style: normal; color: var(--muted); margin-left: 6px; font-family: "JetBrains Mono", monospace; font-size: .8rem; }
-.recent { list-style: none; }
-.recent li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
-.recent li:first-child { border-top: 0; padding-top: 0; }
-.recent a:hover { color: var(--accent); }
-.recent .owner { color: var(--muted); }
-.recent time { color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: .8rem; white-space: nowrap; }
-.gh-note { grid-column: span 3; color: var(--muted); }
-.gh-profile { grid-column: span 3; justify-self: start; }
-@media (max-width: 800px) {
-  .gh { grid-template-columns: 1fr 1fr; }
-  .gh-box, .gh-note, .gh-profile { grid-column: span 2; }
-  .gh .stat:last-of-type { grid-column: span 2; }
-}
-
 /* ---------- iletişim ---------- */
 .contact { align-items: flex-start; }
 .big { font-size: clamp(2.4rem, 7vw, 5.5rem); line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
@@ -579,3 +560,6 @@ button.bit:hover { border-color: var(--accent); }
   .reveal { opacity: 1; transform: none; }
   .intro { display: none; }
 }
+
+/* notlar ayrı satırda görünsün */
+.timeline p { white-space: pre-line; }
