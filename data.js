@@ -30,11 +30,11 @@ window.SITE = {
     de: "Ich arbeite daran, KI-Systeme zuverlässig und sicher zu machen.",
   },
   about: {
-    en: "Hi! I'm a Computer Science master's student at TU Darmstadt, focusing on AI and AI security. I've worked on defending LLMs against prompt injection, studied trust in AI-generated code, and I'm currently building an LLM agent with safeguards. I also enjoy hardware and understanding how computers work down to the circuit level.",
-    de: "Hi! Ich studiere Informatik im Master an der TU Darmstadt mit Fokus auf KI und KI-Sicherheit. Ich habe daran gearbeitet, LLMs gegen Prompt Injection zu schützen, Vertrauen in KI-generierten Code untersucht und entwickle derzeit einen LLM-Agenten mit Schutzmechanismen. Außerdem mag ich Hardware und will verstehen, wie Computer bis auf die Schaltungsebene funktionieren.",
+    en: "Hi! I'm a Computer Science master's student at TU Darmstadt. I'm especially interested in AI and AI security. I want to make AI, and the systems around it, more secure and trustworthy: from the model itself, to the tools and data it can access, to the people who rely on its output. I also enjoy hardware and understanding how computers work down to the circuit level, because security matters at every layer. Beyond the technical side, I'm interested in project management: planning, structuring work and bringing people together around a shared goal.",
+    de: "Hi! Ich studiere Informatik im Master an der TU Darmstadt. Besonders interessiere ich mich für KI und KI-Sicherheit. Ich möchte KI und die Systeme um sie herum sicherer und vertrauenswürdiger machen: vom Modell selbst über die Tools und Daten, auf die es zugreifen kann, bis zu den Menschen, die sich auf seine Ergebnisse verlassen. Außerdem mag ich Hardware und will verstehen, wie Computer bis auf die Schaltungsebene funktionieren, denn Sicherheit zählt auf jeder Ebene. Neben der technischen Seite interessiere ich mich für Projektmanagement: planen, Arbeit strukturieren und Menschen für ein gemeinsames Ziel zusammenbringen.",
   },
   stats: [
-    { value: 6, suffix: "", label: { en: "Projects", de: "Projekte" } },
+    { value: 7, suffix: "", label: { en: "Projects", de: "Projekte" } },
     { value: 3, suffix: "", label: { en: "Years coding", de: "Jahre Coding" } },
     { value: 20, suffix: "+", label: { en: "Technologies", de: "Technologien" } },
   ],
@@ -191,6 +191,22 @@ window.SITE = {
       role: "",
       tags: ["Python", "MCP", "LLMs", "Prompt Injection"],
       color: "#9d7bff",
+    },
+    {
+      title: "AI Assistant Rollout Concept",
+      wip: true,
+      category: ["ai"],
+      desc: {
+        en: "Independent project: a concept for introducing an AI assistant such as Microsoft Copilot in a mid-sized company.",
+        de: "Eigenes Projekt: ein Konzept zur Einführung eines KI-Assistenten wie Microsoft Copilot in einem mittelständischen Unternehmen.",
+      },
+      details: {
+        en: "I am currently working on a concept for introducing an AI assistant such as Microsoft Copilot in a mid-sized company.\n\nFor this, I am creating a work breakdown structure, a milestone plan, and a stakeholder and risk analysis.",
+        de: "Zurzeit arbeite ich an einem Konzept zur Einführung eines KI-Assistenten wie Microsoft Copilot in einem mittelständischen Unternehmen.\n\nDafür erstelle ich einen Projektstrukturplan, einen Meilensteinplan sowie eine Stakeholder- und Risikoanalyse.",
+      },
+      role: "",
+      tags: ["Microsoft Copilot", "Project Management", "Stakeholder Analysis", "Risk Analysis"],
+      color: "#8257e6",
     },
     {
       title: "Deutsche Bahn Delay Pipeline",
