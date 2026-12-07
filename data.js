@@ -173,7 +173,7 @@ window.SITE = {
     },
   ],
 
-  // category: filtrelerde kullanılır → "ai", "web", "data"
+  // category: filtrelerde kullanılır → "ai", "web", "data", "pm"
   // role: projede senin yaptığın kısım (boşsa detay ekranında gösterilmez)
   projects: [
     {
@@ -195,7 +195,7 @@ window.SITE = {
     {
       title: "AI Assistant Rollout Concept",
       wip: true,
-      category: ["ai"],
+      category: ["ai", "pm"],
       desc: {
         en: "Independent project: a concept for introducing an AI assistant such as Microsoft Copilot in a mid-sized company.",
         de: "Eigenes Projekt: ein Konzept zur Einführung eines KI-Assistenten wie Microsoft Copilot in einem mittelständischen Unternehmen.",
