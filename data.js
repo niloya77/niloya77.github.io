@@ -171,6 +171,12 @@ window.SITE = {
       place: "TU Darmstadt",
       detail: "",
     },
+    {
+      period: "Workshop",
+      title: { en: "PCB Design", de: "PCB-Design" },
+      place: "TU Darmstadt",
+      detail: "",
+    },
   ],
 
   // category: filtrelerde kullanılır → "ai", "web", "data", "pm"
